@@ -31,22 +31,13 @@ final class EliteDiaryPanel extends PluginPanel
 		body.setLayout(new BoxLayout(body, BoxLayout.Y_AXIS));
 		body.setBorder(new EmptyBorder(8, 8, 8, 8));
 
-		for (JLabel label : new JLabel[] {level, diary, task, note})
-		{
-			label.setAlignmentX(LEFT_ALIGNMENT);
-			body.add(label);
-		}
-
-		JButton another = new JButton("Another level");
-		another.setAlignmentX(LEFT_ALIGNMENT);
-		another.setMaximumSize(new Dimension(Integer.MAX_VALUE, another.getPreferredSize().height));
-		another.addActionListener(event -> onAnother.run());
-		body.add(another);
-		body.add(Box.createVerticalStrut(10));
-
 		JLabel heading = new JLabel("Diaries");
 		heading.setAlignmentX(LEFT_ALIGNMENT);
 		body.add(heading);
+		JLabel hint = new JLabel("<html>Tick the diaries to use. Untick all of them to pick any skill.</html>");
+		hint.setAlignmentX(LEFT_ALIGNMENT);
+		body.add(hint);
+		body.add(Box.createVerticalStrut(6));
 
 		boolean all = selected == null;
 		for (String name : DiaryTasks.names())
@@ -63,6 +54,19 @@ final class EliteDiaryPanel extends PluginPanel
 			boxes.add(box);
 			body.add(box);
 		}
+
+		body.add(Box.createVerticalStrut(8));
+		for (JLabel label : new JLabel[] {level, diary, task, note})
+		{
+			label.setAlignmentX(LEFT_ALIGNMENT);
+			body.add(label);
+		}
+
+		JButton another = new JButton("Another level");
+		another.setAlignmentX(LEFT_ALIGNMENT);
+		another.setMaximumSize(new Dimension(Integer.MAX_VALUE, another.getPreferredSize().height));
+		another.addActionListener(event -> onAnother.run());
+		body.add(another);
 
 		add(body, BorderLayout.NORTH);
 	}
